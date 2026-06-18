@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:06.500
+<v Carlos Guerra>Buenos días a todos. Arrancamos la reunión de planificación del sprint de Quote Manager.</v>
+
+00:00:06.800 --> 00:00:12.000
+<v Carlos Guerra>El objetivo de hoy es cerrar el alcance de la integración con Jira y decidir el approach del webhook.</v>
+
+00:00:12.500 --> 00:00:19.000
+<v Julio Restrepo>Perfecto. Recordemos que hoy no tenemos n8n desplegado en el proyecto, así que esa es la primera dependencia.</v>
+
+00:00:19.300 --> 00:00:27.000
+<v Julio Restrepo>Mi recomendación es desplegar n8n como Container App con Postgres de backend y al menos una réplica mínima.</v>
+
+00:00:27.500 --> 00:00:34.000
+<v Ana Bedoya>De acuerdo, pero hay que cuidar la seguridad del webhook. Propongo filtrar por IP de Atlassian y agregar autenticación.</v>
+
+00:00:34.300 --> 00:00:41.000
+<v Carlos Guerra>Sí. El único ingress público que tenemos hoy es el environment cae-softgic-quotemgr, así que entraríamos por ahí.</v>
+
+00:00:41.500 --> 00:00:49.000
+<v Julio Restrepo>Falta decidir si usamos n8n en modo regular o en modo queue. El modo queue escala mejor pero es más complejo de operar.</v>
+
+00:00:49.300 --> 00:00:55.000
+<v Carlos Guerra>Lo dejamos pendiente; lo decide Carlos esta semana según el volumen esperado de tickets.</v>
+
+00:00:55.500 --> 00:01:02.000
+<v Ana Bedoya>Sobre prod: el contenedor ca-softgic-quotemgr-prod-api todavía corre la imagen latest sin ingress ni FQDN.</v>
+
+00:01:02.300 --> 00:01:09.000
+<v Carlos Guerra>Correcto, eso es deuda. Hay que desplegar prod con imagen real y FQDN antes de conectar Jira.</v>
+
+00:01:09.500 --> 00:01:15.000
+<v Julio Restrepo>También quedan los pipelines legacy de SWA, el 98 y el 99, que hay que limpiar.</v>
+
+00:01:15.300 --> 00:01:22.000
+<v Ana Bedoya>Anoto entonces: yo me encargo de la limpieza de los pipelines legacy esta semana.</v>
+
+00:01:22.500 --> 00:01:30.000
+<v Carlos Guerra>Y Julio arma el plan de despliegue de n8n como Container App. Lo revisamos el jueves.</v>
+
+00:01:30.300 --> 00:01:37.000
+<v Julio Restrepo>Listo. Una duda técnica: ¿el filtro de IP lo hacemos nativo en el Container App o con un App Gateway?</v>
+
+00:01:37.500 --> 00:01:44.000
+<v Carlos Guerra>Nativo por ahora, no quiero meter App Gateway todavía. Si no alcanza, lo reevaluamos.</v>
+
+00:01:44.300 --> 00:01:50.000
+<v Carlos Guerra>Resumiendo: desplegar n8n, asegurar el webhook, cerrar prod y limpiar pipelines. Gracias a todos.</v>

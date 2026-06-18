@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>Notas AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <div class="brand">📝 Notas AI</div>
+        <button id="newBtn" class="primary">+ Nueva sesión</button>
+        <div id="sessionList" class="session-list"></div>
+        <div id="engineWarning" class="key-warning hidden"></div>
+        <div id="whisperWarning" class="key-warning hidden"></div>
+      </aside>
+
+      <main id="main">
+        <header class="topbar">
+          <input id="titleInput" class="title-input" placeholder="Título de la sesión (ej. Clase 4 — Subnetting)" />
+          <select id="kindSelect" class="kind-select">
+            <option value="clase">Clase</option>
+            <option value="reunion">Reunión</option>
+            <option value="otro">Otro</option>
+          </select>
+        </header>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="input">1 · Entrada</button>
+          <button class="tab" data-tab="summary">2 · Apuntes</button>
+          <button class="tab" data-tab="qa">3 · Preguntas</button>
+        </nav>
+
+        <section class="tab-panel active" data-panel="input">
+          <div class="panel-actions">
+            <button id="recordBtn">🎙️ Grabar reunión</button>
+            <button id="stopBtn" class="danger hidden">⏹ Detener y transcribir</button>
+            <button id="importBtn">📂 Importar archivo (Teams .vtt / .docx / .txt)</button>
+            <button id="summarizeBtn" class="primary">✨ Generar apuntes</button>
+            <span id="charCount" class="muted"></span>
+          </div>
+
+          <div id="recPanel" class="rec-panel hidden">
+            <span class="rec-dot"></span>
+            <span id="recTime" class="rec-time">00:00</span>
+            <div class="rec-meter"><div id="recLevel" class="rec-level"></div></div>
+            <span id="recSources" class="muted"></span>
+          </div>
+          <p id="recHint" class="rec-hint muted hidden">
+            Se captura <b>el audio del sistema</b> (las voces de los demás en la
+            reunión) <b>+ tu micrófono</b>, mezclados. Sube el volumen de Teams y
+            evita los auriculares con cancelación para una mejor transcripción.
+          </p>
+
+          <textarea id="transcriptArea" class="transcript" placeholder="Pega aquí la transcripción de Teams o tus notas, importa un archivo, o pulsa “Grabar reunión”..."></textarea>
+        </section>
+
+        <section class="tab-panel" data-panel="summary">
+          <div id="summaryView" class="markdown">
+            <p class="muted">Aún no hay apuntes. Ve a “Entrada”, pega/importa el contenido y pulsa “Generar apuntes”.</p>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="qa">
+          <div id="chatLog" class="chat-log"></div>
+          <div class="chat-input">
+            <input id="questionInput" placeholder="Pregunta algo sobre esta sesión..." />
+            <button id="askBtn" class="primary">Enviar</button>
+          </div>
+        </section>
+
+        <div id="toast" class="toast hidden"></div>
+      </main>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

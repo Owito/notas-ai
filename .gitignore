@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/renderer.js
+public/renderer.js.map
+.env
+data/
+vendor/
+*.log

@@ -1,0 +1,24 @@
+{
+  "name": "notas-ai",
+  "version": "0.1.0",
+  "description": "Apuntes de clases y reuniones de Teams con resúmenes y preguntas usando Claude (local).",
+  "author": "fgoguerra",
+  "license": "MIT",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.0",
+    "dotenv": "^16.4.7",
+    "mammoth": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}
